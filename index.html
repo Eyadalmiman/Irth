@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>منصة إرث</title>
+
+  <!-- Google Fonts: Tajawal (body/UI) + Amiri (display/title) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="root-wrap">
+
+  <!-- ╔══════════════════════════════════════════╗
+       ║  NAVIGATION BAR (fixed, all screens)    ║
+       ╚══════════════════════════════════════════╝ -->
+  <nav class="nav" id="nav">
+    <!-- Pills listed RTL: العنوان | قصة التأسيس | الاختبارات | التصويت -->
+    <a class="nav-pill active" data-page="about" onclick="show('about')">العنوان</a>
+    <a class="nav-pill" data-page="founding" onclick="show('founding')">قصة التأسيس</a>
+    <a class="nav-pill" data-page="quizzes" onclick="show('quizzes')">الاختبارات</a>
+    <a class="nav-pill" data-page="vote" onclick="show('vote')">التصويت</a>
+  </nav>
+
+  <!-- ╔══════════════════════════════════════════╗
+       ║  PAGE 1 — HERO                          ║
+       ╚══════════════════════════════════════════╝
+       Background: real photo of Al-Masmak fortress
+       with a dark olive/green overlay.
+       Title: "منصة إرث" in large Amiri, dark green.
+  -->
+  <section class="page page--hero active" id="page-hero">
+    <!-- Real photo: Al-Masmak Fortress, Riyadh (Wikimedia Commons, CC BY-SA 4.0)
+         Source: https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Masmak_Castle_from_Thumairi.jpg/800px-Masmak_Castle_from_Thumairi.jpg -->
+    <img
+      class="hero-photo"
+      src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Masmak_Castle_from_Thumairi.jpg/800px-Masmak_Castle_from_Thumairi.jpg"
+      alt="قصر المصمك - الرياض"
+      onerror="this.style.display='none'"
+    />
+    <div class="hero-overlay"></div>
+    <div class="hero-title-wrap">
+      <h1 class="hero-title">منصة<br/>إرث</h1>
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════════════════╗
+       ║  PAGE 2 — ABOUT (العنوان)               ║
+       ╚══════════════════════════════════════════╝
+       White bg, dates cluster top-right,
+       large bold title, quote box,
+       camel illustration, majlis illustration.
+  -->
+  <section class="page page--about" id="page-about">
+
+    <!-- Dates cluster — top right corner -->
+    <!-- Illustration: dates/تمر cluster
+         Source: https://cdn-icons-png.flaticon.com/512/6563/6563717.png (Flaticon, free for personal) -->
+    <img
+      class="deco deco--dates"
+      src="https://cdn-icons-png.flaticon.com/512/6563/6563717.png"
+      alt=""
+      aria-hidden="true"
+    />
+
+    <h2 class="about-title">العنوان</h2>
+
+    <!-- Quote box -->
+    <div class="quote-card">
+      <span class="quote-open">"</span>
+      <p class="quote-body">
+        منصة إرث هي منصة تعليمية ترفيهية تفاعلية خاصة بالمملكة العربية السعودية بتصميم وبرمجة أيادي سعودية 100٪، ويوجد بها اختبارات عديدة عن ثقافة المملكة العربية السعودية ولهجاتها واختبارات أخرى عامة، وتهدف إلى تعزيز الهوية الوطنية وإبراز التنوع الثقافي الغني للمملكة بأسلوب عصري ومبتكر.
+      </p>
+      <span class="quote-close">"</span>
+    </div>
+
+    <!-- Camel illustration — left side, lower half
+         Source: https://cdn-icons-png.flaticon.com/512/3069/3069186.png (Flaticon, free) -->
+    <img
+      class="deco deco--camel"
+      src="https://cdn-icons-png.flaticon.com/512/3069/3069186.png"
+      alt=""
+      aria-hidden="true"
+    />
+
+    <!-- Majlis / coffee set illustration — bottom
+         Source: https://cdn-icons-png.flaticon.com/512/3050/3050525.png (Flaticon, free) -->
+    <img
+      class="deco deco--majlis"
+      src="https://cdn-icons-png.flaticon.com/512/3050/3050525.png"
+      alt=""
+      aria-hidden="true"
+    />
+
+  </section>
+
+  <!-- ╔══════════════════════════════════════════╗
+       ║  PAGE 3 — QUIZZES (الاختبارات)          ║
+       ╚══════════════════════════════════════════╝
+       White bg, dates cluster top-right,
+       title + subtitle, 2-col button grid,
+       Saudi man illustration + majlis bottom.
+  -->
+  <section class="page page--quizzes" id="page-quizzes">
+
+    <!-- Dates cluster top right -->
+    <img
+      class="deco deco--dates-q"
+      src="https://cdn-icons-png.flaticon.com/512/6563/6563717.png"
+      alt=""
+      aria-hidden="true"
+    />
+
+    <h2 class="quizzes-title">الاختبارات</h2>
+    <p class="quizzes-sub">اختبر ثقافتك</p>
+
+    <!-- 2-column grid — matches design exactly -->
+    <div class="quiz-grid">
+      <!-- Row 1 -->
+      <button class="quiz-btn" onclick="openModal('اختبار اللهجة السعودية')">اختبار اللهجة السعودية</button>
+      <button class="quiz-btn" onclick="openModal('اختبار اللهجة الجنوبيه')">اختبار اللهجة الجنوبيه</button>
+      <!-- Row 2 -->
+      <button class="quiz-btn" onclick="openModal('اختبار اللهجة الحجازية')">اختبار اللهجة الحجازية</button>
+      <button class="quiz-btn" onclick="openModal('اختبار اللهجة الشمالية')">اختبار اللهجة الشمالية</button>
+      <!-- Row 3 -->
+      <button class="quiz-btn" onclick="openModal('اختبار اللهجة الجيزانية')">اختبار اللهجة الجيزانية</button>
+      <button class="quiz-btn" onclick="openModal('اختبار اللهجة الحساوية')">اختبار اللهجة الحساوية</button>
+      <!-- Row 4 -->
+      <button class="quiz-btn" onclick="openModal('اختبار اللهجة النجدية')">اختبار اللهجة النجدية</button>
+      <button class="quiz-btn" onclick="openModal('اختبار اللهجة القصيمية')">اختبار اللهجة القصيمية</button>
+      <!-- Row 5 -->
+      <button class="quiz-btn" onclick="openModal('اختبار اللهجة الجداوية')">اختبار اللهجة الجداوية</button>
+      <button class="quiz-btn" onclick="openModal('اختبار مقياس الذكاء')">اختبار مقياس الذكاء</button>
+    </div>
+
+    <!-- Last standalone button (centered left column) -->
+    <div class="quiz-last-row">
+      <button class="quiz-btn" onclick="openModal('اختبار اسئلة دينية')">اختبار اسئلة دينية</button>
+    </div>
+
+    <!-- Saudi man illustration (thobe, green belt, standing)
+         Source: https://cdn-icons-png.flaticon.com/512/6997/6997662.png (Flaticon) -->
+    <div class="quiz-bottom-illustrations">
+      <img
+        class="deco deco--man"
+        src="https://cdn-icons-png.flaticon.com/512/6997/6997662.png"
+        alt=""
+        aria-hidden="true"
+      />
+      <img
+        class="deco deco--majlis-q"
+        src="https://cdn-icons-png.flaticon.com/512/3050/3050525.png"
+        alt=""
+        aria-hidden="true"
+      />
+    </div>
+
+  </section>
+
+  <!-- ╔══════════════════════════════════════════╗
+       ║  PAGE 4 — FOUNDING (قصة التأسيس)        ║
+       ╚══════════════════════════════════════════╝
+       White bg, nav has no active highlight,
+       coffee pot top-left, big bold title,
+       3 sections of text, coffee+dates bottom.
+  -->
+  <section class="page page--founding" id="page-founding">
+
+    <!-- Coffee pot illustration top-left
+         Source: https://cdn-icons-png.flaticon.com/512/2810/2810373.png (Flaticon, Arabic dallah) -->
+    <img
+      class="deco deco--coffeepot-top"
+      src="https://cdn-icons-png.flaticon.com/512/2810/2810373.png"
+      alt=""
+      aria-hidden="true"
+    />
+
+    <h2 class="founding-title">قصة تأسيس المملكة العربية السعودية</h2>
+
+    <div class="founding-body">
+
+      <h3 class="era-heading">الدولة السعودية الأولى (1139هـ / 1744م)</h3>
+      <p class="era-text">
+        بدأت في الدرعية عندما التقى الإمام محمد بن سعود والشيخ محمد بن عبدالوهاب. تعاهدا على نشر العقيدة الصحيحة وإقامة دولة تحكم بالشريعة. توسعت هذه الدولة حتى شملت معظم الجزيرة العربية، لكنها سقطت عام 1818م بعد حملات عسكرية أرسلتها الدولة العثمانية.
+      </p>
+
+      <h3 class="era-heading">لدولة السعودية الثانية (1240هـ / 1824م)</h3>
+      <p class="era-text">
+        لم يدم الغياب طويلاً، حيث استطاع الإمام تركي بن عبدالله بن محمد بن سعود استعادة الرياض وطرد القوات الغازية. عُرفت هذه الدولة بـ"إمارة نجد"، واستمرت حتى عام 1891م حين أدى إلى رحيل الإمام عبدالرحمن بن فيصل (والد الملك عبدالعزيز) إلى الكويت.
+      </p>
+
+      <h3 class="era-heading">الدولة السعودية الثالثة «المملكة العربية السعودية»</h3>
+      <p class="era-text">هنا بدأت القصة التي نعيش ثمارها اليوم:</p>
+
+      <ul class="era-list">
+        <li>
+          <strong>فتح الرياض (1902م):</strong> انطلق الفتى عبدالعزيز بن عبدالرحمن من الكويت بـ60 رجلاً فقط، واستعاد الرياض في ملحمة "قصر المصمك" الشهيرة.
+        </li>
+        <li>
+          <strong>رحلة التوحيد:</strong> قضى الملك عبدالعزيز أكثر من 30 عاماً في توحيد المناطق (الجنوب، الحجاز، الأحساء، الشمال)، مغلباً لغة الحوار تارة والقوة تارة أخرى.
+        </li>
+        <li>
+          <strong>إعلان المملكة (1932م):</strong> في 23 سبتمبر، صدر مرسوم ملكي بتوحيد كل هذه الأجزاء تحت اسم "المملكة العربية السعودية".
+        </li>
+      </ul>
+    </div>
+
+    <!-- Coffee pot + dates bottom right -->
+    <div class="founding-bottom-deco">
+      <img
+        class="deco deco--coffeepot-btm"
+        src="https://cdn-icons-png.flaticon.com/512/2810/2810373.png"
+        alt=""
+        aria-hidden="true"
+      />
+      <img
+        class="deco deco--dates-founding"
+        src="https://cdn-icons-png.flaticon.com/512/3050/3050379.png"
+        alt=""
+        aria-hidden="true"
+      />
+    </div>
+
+  </section>
+
+  <!-- ╔══════════════════════════════════════════╗
+       ║  PAGE 5 — VOTE (التصويت)                ║
+       ╚══════════════════════════════════════════╝
+       Sadu stripe on left, title, empty/voting area,
+       man pouring coffee bottom right.
+  -->
+  <section class="page page--vote" id="page-vote">
+
+    <!-- Sadu pattern stripe — left edge, full height -->
+    <div class="sadu-stripe" aria-hidden="true">
+      <div class="sadu-inner"></div>
+    </div>
+
+    <div class="vote-content">
+      <h2 class="vote-title">التصويت</h2>
+
+      <div class="vote-form-area">
+        <p class="vote-question">ما أكثر اختبار استمتعت به؟</p>
+
+        <label class="vote-option">
+          <input type="radio" name="vote" value="لهجة" />
+          <span>اختبارات اللهجة</span>
+        </label>
+        <label class="vote-option">
+          <input type="radio" name="vote" value="تاريخ" />
+          <span>اختبارات التاريخ</span>
+        </label>
+        <label class="vote-option">
+          <input type="radio" name="vote" value="ذكاء" />
+          <span>مقياس الذكاء</span>
+        </label>
+        <label class="vote-option">
+          <input type="radio" name="vote" value="ديني" />
+          <span>الأسئلة الدينية</span>
+        </label>
+
+        <button class="vote-submit" onclick="submitVote()">أرسل تصويتك</button>
+        <p class="vote-thanks" id="vote-thanks">شكراً لتصويتك!</p>
+      </div>
+
+      <!-- Man pouring coffee/qahwa illustration — bottom right
+           Source: https://cdn-icons-png.flaticon.com/512/6997/6997665.png (Flaticon, Saudi man) -->
+      <img
+        class="deco deco--coffee-man"
+        src="https://cdn-icons-png.flaticon.com/512/6997/6997665.png"
+        alt=""
+        aria-hidden="true"
+      />
+    </div>
+
+  </section>
+
+  <!-- ╔══════════════════════════════════════════╗
+       ║  QUIZ MODAL                             ║
+       ╚══════════════════════════════════════════╝ -->
+  <div class="modal-bg" id="modal-bg" onclick="closeModal()" style="display:none">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <h3 class="modal-quiz-name" id="modal-quiz-name"></h3>
+      <p class="modal-coming">قريباً — سيتم إضافة أسئلة هذا الاختبار.</p>
+      <button class="modal-back-btn" onclick="closeModal()">رجوع</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</div><!-- /root-wrap -->
+</body>
+</html>
